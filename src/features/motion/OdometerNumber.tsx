@@ -41,7 +41,7 @@ export function OdometerNumber({
           return (
             <span
               key={`slot-${placeFromRight}`}
-              className="relative inline-flex h-[1.12em] w-[0.64em] items-center justify-center overflow-hidden"
+              className="relative inline-flex h-[1.16em] w-[0.68em] items-center justify-center overflow-hidden"
             >
               <AnimatePresence mode="popLayout" initial={false} custom={direction}>
                 <motion.span

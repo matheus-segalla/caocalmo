@@ -94,7 +94,8 @@ export function StepMiniQuiz({
       </div>
 
       {/* Transição lateral fluida entre as 2 perguntas */}
-      <AnimatePresence mode="wait" initial={false}>
+      <div className="relative overflow-hidden px-0.5 py-0.5">
+        <AnimatePresence mode="wait" initial={false}>
         {questionIndex === 0 ? (
           <motion.div
             key="quiz-q1"
@@ -139,11 +140,11 @@ export function StepMiniQuiz({
                       />
                     ) : null}
 
-                    <span className="relative z-10 text-[15px] font-semibold">
+                    <span className="relative z-10 min-w-0 pr-3 text-[15px] font-semibold leading-snug">
                       {option.label}
                     </span>
                     <span
-                      className={`relative z-10 flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
+                      className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${
                         isSelected
                           ? 'bg-surface/20 text-surface'
                           : 'bg-surface text-primary'
@@ -204,11 +205,11 @@ export function StepMiniQuiz({
                       />
                     ) : null}
 
-                    <span className="relative z-10 text-[15px] font-semibold">
+                    <span className="relative z-10 min-w-0 pr-3 text-[15px] font-semibold leading-snug">
                       {option.label}
                     </span>
                     <span
-                      className={`relative z-10 flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
+                      className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${
                         isSelected
                           ? 'bg-surface/20 text-surface'
                           : 'bg-surface text-primary'
@@ -226,7 +227,8 @@ export function StepMiniQuiz({
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
+        </AnimatePresence>
+      </div>
     </motion.div>
   );
 }

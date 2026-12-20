@@ -63,9 +63,9 @@ export function ActTwoDiagnostic({
         <MaskedText
           as="h2"
           delay={0.07}
-          className="truncate text-[17px] font-bold leading-snug tracking-tight text-text-main"
+          className="break-words text-[17px] font-bold leading-snug tracking-tight text-text-main"
         >
-          {`Curva de evolução · 7 dias de ${dogName}`}
+          {`Evolução em 7 dias · ${dogName}`}
         </MaskedText>
       </motion.div>
 
@@ -197,7 +197,7 @@ export function ActTwoDiagnostic({
         layout="position"
         className="mb-5 flex items-center justify-between rounded-2xl border border-primary/15 bg-primary-soft/65 px-4 py-3"
       >
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">
             Meta inicial de treino
           </p>
@@ -205,7 +205,7 @@ export function ActTwoDiagnostic({
             {pain.subtitle}
           </p>
         </div>
-        <div className="pl-3 text-right">
+        <div className="shrink-0 pl-3 text-right">
           <OdometerNumber
             value={displaySeconds}
             suffix="s"

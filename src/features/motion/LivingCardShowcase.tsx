@@ -114,7 +114,9 @@ function DeviceFrame({
         transition={SPRING_SMOOTH}
         aria-label="Showcase Card Vivo CãoCalmo"
         className={`relative w-full max-w-[390px] overflow-hidden rounded-[32px] border border-border-subtle/90 bg-surface ${
-          isSplash ? 'h-[540px] p-0' : 'p-6'
+          isSplash
+            ? 'h-[min(560px,calc(100dvh-124px))] min-h-[500px] p-0'
+            : 'p-5 sm:p-6'
         }`}
         style={{
           boxShadow:
@@ -141,23 +143,23 @@ function DeviceFrame({
       />
 
       {/* Tela interna com overflow-hidden rigoroso */}
-      <motion.section
-        layout
-        transition={SPRING_SMOOTH}
+      <section
         aria-label="Showcase Card Vivo CãoCalmo"
-        className={`relative flex h-[670px] w-full flex-col overflow-hidden rounded-[38px] bg-surface ${
+        className={`relative flex h-[min(640px,calc(100dvh-116px))] min-h-[520px] w-full flex-col overflow-hidden rounded-[38px] bg-surface ${
           isSplash ? 'p-0' : 'px-5 pt-11 pb-7'
         }`}
       >
-        <div
-          className={
-            isSplash
-              ? 'relative h-full w-full overflow-hidden'
-              : 'flex flex-1 flex-col justify-center overflow-y-auto overflow-x-hidden'
-          }
-        >
-          {children}
-        </div>
+        {isSplash ? (
+          <div className="relative h-full w-full overflow-hidden">
+            {children}
+          </div>
+        ) : (
+          <div className="flex-1 overflow-y-auto overflow-x-hidden px-1 py-1">
+            <div className="flex min-h-full w-full flex-col justify-center">
+              {children}
+            </div>
+          </div>
+        )}
 
         {/* Home indicator */}
         <div
@@ -166,7 +168,7 @@ function DeviceFrame({
             isSplash ? 'bg-surface/45' : 'bg-text-main/20'
           }`}
         />
-      </motion.section>
+      </section>
     </div>
   );
 }
@@ -372,7 +374,7 @@ export function LivingCardShowcase() {
   return (
     <MotionConfig reducedMotion="user">
       <main
-        className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-hidden bg-off-white px-4 py-8"
+        className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-hidden bg-off-white px-4 py-5 sm:py-8"
         style={{
           backgroundImage:
             'radial-gradient(circle at 50% 22%, var(--token-primary-soft) 0%, var(--token-off-white) 52%, var(--token-surface-muted) 100%)',
@@ -393,7 +395,7 @@ export function LivingCardShowcase() {
                 {/* Indicador discreto das 5 etapas no topo do card + voo Hero da marca */}
                 <motion.div
                   layout="position"
-                  className="mb-5 flex items-center justify-between"
+                  className="mb-4 sm:mb-5 flex items-center justify-between"
                   aria-hidden="true"
                 >
                   <div className="flex items-center gap-2">

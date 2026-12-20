@@ -46,8 +46,8 @@ export function SplashIntro({ onComplete }: SplashIntroProps) {
   // MotionValue único compartilhado entre a cortina e o cão puxando (0 -> 1)
   const pullProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
 
-  // Posição de corrida inicial do cão dentro da cortina (-115% fora à esquerda -> 0% colado na fitinha direita)
-  const dogRunX = useMotionValue(prefersReducedMotion ? '0%' : '-115%');
+  // Posição de corrida inicial do cão dentro da cortina (-102% fora à esquerda -> 0% colado na fitinha direita)
+  const dogRunX = useMotionValue(prefersReducedMotion ? '0%' : '-102%');
 
   // Cortina, cão, fitinha e legenda suave derivam do mesmo pullProgress
   const curtainX = useTransform(pullProgress, [0, 1], ['0%', '-105%']);
@@ -102,7 +102,7 @@ export function SplashIntro({ onComplete }: SplashIntroProps) {
 
     // Reset rigoroso para suportar Reiniciar desde 0.0s
     pullProgress.set(0);
-    dogRunX.set('-115%');
+    dogRunX.set('-102%');
     setPhase('run');
     setBrandRevealed(false);
 
@@ -184,7 +184,7 @@ export function SplashIntro({ onComplete }: SplashIntroProps) {
     >
       {/* CAMADA INFERIOR (FIXA) — REVELAÇÃO EDITORIAL SERENA DA MARCA */}
       <div
-        className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center bg-primary"
+        className="absolute inset-0 flex flex-col items-center justify-between px-6 pt-11 pb-7 text-center bg-primary"
         style={{
           backgroundImage:
             'radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--token-primary-soft) 24%, var(--token-primary)) 0%, var(--token-primary) 46%, var(--token-primary-hover) 78%, color-mix(in srgb, var(--token-accent) 68%, var(--token-primary-hover)) 100%)',
@@ -297,7 +297,7 @@ export function SplashIntro({ onComplete }: SplashIntroProps) {
             brandRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }
           }
           transition={{ ...SPRING_SMOOTH, delay: 0.08 }}
-          className="relative z-10 mb-7 inline-flex items-center gap-2 rounded-full border border-surface/20 bg-surface/10 px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-surface/85"
+          className="relative z-10 mb-0 inline-flex shrink-0 items-center gap-2 rounded-full border border-surface/20 bg-surface/10 px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-surface/85"
         >
           <span
             aria-hidden="true"
@@ -306,130 +306,133 @@ export function SplashIntro({ onComplete }: SplashIntroProps) {
           <span>Rotina de calma · 7 dias</span>
         </motion.div>
 
-        {/* Medalhão central com halo radial + anel orbital tracejado + anel respirando */}
-        <div className="relative z-10 mb-6 flex h-36 w-36 items-center justify-center">
-          {/* Halo radial luminoso atrás da marca */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-4 rounded-full"
-            style={{
-              background:
-                'radial-gradient(circle, color-mix(in srgb, var(--token-surface) 18%, transparent) 0%, color-mix(in srgb, var(--token-surface) 6%, transparent) 48%, transparent 72%)',
-            }}
-          />
-
-          {/* Anel orbital externo ultra-fino tracejado girando lentamente */}
-          <motion.svg
-            aria-hidden="true"
-            viewBox="0 0 144 144"
-            className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
-            animate={prefersReducedMotion ? { rotate: 0 } : { rotate: 360 }}
-            transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-          >
-            <circle
-              cx="72"
-              cy="72"
-              r="67"
-              fill="none"
-              stroke="var(--token-surface)"
-              strokeOpacity="0.22"
-              strokeWidth="1"
-              strokeDasharray="4 7"
+        {/* Zona central: Medalhão + Tipografia editorial + Pilares */}
+        <div className="relative z-10 my-auto flex w-full flex-col items-center py-2">
+          {/* Medalhão central com halo radial + anel orbital tracejado + anel respirando */}
+          <div className="relative z-10 mb-4 flex h-32 w-32 items-center justify-center">
+            {/* Halo radial luminoso atrás da marca */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 rounded-full"
+              style={{
+                background:
+                  'radial-gradient(circle, color-mix(in srgb, var(--token-surface) 18%, transparent) 0%, color-mix(in srgb, var(--token-surface) 6%, transparent) 48%, transparent 72%)',
+              }}
             />
-          </motion.svg>
 
-          {/* Anel interno suave respirando */}
-          <motion.span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-3 rounded-full border border-surface/30 bg-surface/10 will-change-transform"
-            animate={
-              prefersReducedMotion
-                ? { opacity: 0.45, scale: 1 }
-                : { scale: [0.96, 1.08, 0.96], opacity: [0.55, 0.25, 0.55] }
-            }
-            transition={{
-              duration: 4.2,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          />
-
-          <motion.div
-            animate={prefersReducedMotion ? { y: 0 } : { y: [0, -5, 0] }}
-            transition={{
-              duration: 3.8,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-            className="relative z-10"
-          >
-            <BrandMark
-              size={76}
-              variant="on-primary"
-              layoutId="brand-mark"
-              layoutTransition={SPRING_HERO}
-            />
-          </motion.div>
-        </div>
-
-        {/* Tipografia editorial + divisor ornamental + 3 pilares */}
-        <div className="relative z-10 flex min-h-[128px] flex-col items-center">
-          {brandRevealed ? (
-            <>
-              <MaskedText
-                as="h1"
-                delay={0.06}
-                className="text-[32px] font-bold leading-tight tracking-[-0.02em] text-surface"
-                wrapperClassName="mb-2.5"
-              >
-                CãoCalmo
-              </MaskedText>
-
-              <motion.span
-                aria-hidden="true"
-                initial={{ scaleX: 0, opacity: 0 }}
-                animate={{ scaleX: 1, opacity: 1 }}
-                transition={{
-                  duration: 0.7,
-                  delay: 0.22,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="mb-3 block h-[1.5px] w-10 origin-center rounded-full bg-surface/35 will-change-transform"
+            {/* Anel orbital externo ultra-fino tracejado girando lentamente */}
+            <motion.svg
+              aria-hidden="true"
+              viewBox="0 0 128 128"
+              className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+              animate={prefersReducedMotion ? { rotate: 0 } : { rotate: 360 }}
+              transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+            >
+              <circle
+                cx="64"
+                cy="64"
+                r="60"
+                fill="none"
+                stroke="var(--token-surface)"
+                strokeOpacity="0.22"
+                strokeWidth="1"
+                strokeDasharray="4 7"
               />
+            </motion.svg>
 
-              <MaskedText
-                as="p"
-                delay={0.2}
-                className="max-w-[235px] text-[14.5px] font-medium leading-relaxed text-surface/85"
-              >
-                Seu cão tranquilo em apartamento
-              </MaskedText>
+            {/* Anel interno suave respirando */}
+            <motion.span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-3 rounded-full border border-surface/30 bg-surface/10 will-change-transform"
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 0.45, scale: 1 }
+                  : { scale: [0.96, 1.08, 0.96], opacity: [0.55, 0.25, 0.55] }
+              }
+              transition={{
+                duration: 4.2,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            />
 
-              <div
-                className="mt-5 flex flex-wrap items-center justify-center gap-1.5"
-                aria-label="Pilares do método"
-              >
-                {CALM_PILLARS.map((pillar, idx) => (
-                  <motion.span
-                    key={pillar}
-                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{
-                      ...SPRING_SMOOTH,
-                      delay: 0.34 + idx * 0.08,
-                    }}
-                    className="rounded-full border border-surface/15 bg-surface/8 px-2.5 py-1 text-[11px] font-medium text-surface/85"
-                  >
-                    {pillar}
-                  </motion.span>
-                ))}
-              </div>
-            </>
-          ) : null}
+            <motion.div
+              animate={prefersReducedMotion ? { y: 0 } : { y: [0, -5, 0] }}
+              transition={{
+                duration: 3.8,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="relative z-10"
+            >
+              <BrandMark
+                size={70}
+                variant="on-primary"
+                layoutId="brand-mark"
+                layoutTransition={SPRING_HERO}
+              />
+            </motion.div>
+          </div>
+
+          {/* Tipografia editorial + divisor ornamental + 3 pilares */}
+          <div className="relative z-10 flex min-h-[120px] w-full flex-col items-center">
+            {brandRevealed ? (
+              <>
+                <MaskedText
+                  as="h1"
+                  delay={0.06}
+                  className="text-[30px] sm:text-[32px] font-bold leading-tight tracking-[-0.02em] text-surface"
+                  wrapperClassName="mb-2"
+                >
+                  CãoCalmo
+                </MaskedText>
+
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scaleX: 0, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.22,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="mb-2.5 block h-[1.5px] w-10 origin-center rounded-full bg-surface/35 will-change-transform"
+                />
+
+                <MaskedText
+                  as="p"
+                  delay={0.2}
+                  className="max-w-[260px] text-[14px] font-medium leading-relaxed text-surface/85"
+                >
+                  Seu cão tranquilo em apartamento
+                </MaskedText>
+
+                <div
+                  className="mt-4 flex flex-wrap items-center justify-center gap-1.5"
+                  aria-label="Pilares do método"
+                >
+                  {CALM_PILLARS.map((pillar, idx) => (
+                    <motion.span
+                      key={pillar}
+                      initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{
+                        ...SPRING_SMOOTH,
+                        delay: 0.34 + idx * 0.08,
+                      }}
+                      className="whitespace-nowrap rounded-full border border-surface/15 bg-surface/8 px-2.5 py-0.5 text-[10.5px] font-medium text-surface/85"
+                    >
+                      {pillar}
+                    </motion.span>
+                  ))}
+                </div>
+              </>
+            ) : null}
+          </div>
         </div>
 
-        {/* Rodapé refinado com barra fina centralizada */}
-        <div className="absolute inset-x-0 bottom-8 z-10 flex flex-col items-center gap-2.5">
+        {/* Rodapé refinado em fluxo flex (nunca colide com os pilares) */}
+        <div className="relative z-10 flex shrink-0 flex-col items-center gap-2 pt-2">
           <div className="h-[2.5px] w-36 overflow-hidden rounded-full bg-surface/20">
             <motion.div
               className="h-full w-full origin-left rounded-full bg-surface/85 will-change-transform"

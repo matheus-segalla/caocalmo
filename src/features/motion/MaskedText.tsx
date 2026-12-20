@@ -24,7 +24,7 @@ export function MaskedText({
   const Component = as;
 
   return (
-    <Component className={`overflow-hidden ${wrapperClassName}`}>
+    <Component className={`overflow-hidden py-[0.06em] -my-[0.06em] ${wrapperClassName}`}>
       <motion.span
         className={`block will-change-transform ${className}`}
         initial={{ y: '85%', opacity: 0 }}

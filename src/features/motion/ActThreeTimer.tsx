@@ -200,7 +200,7 @@ export function ActThreeTimer({
       className="flex flex-col items-center"
     >
       {/* Timer circular em SVG */}
-      <div className="relative mb-5 flex h-[188px] w-[188px] items-center justify-center">
+      <div className="relative mb-4 flex h-[178px] w-[178px] items-center justify-center">
         {/* Pulso suave na cor primária quando Ficou calmo */}
         <AnimatePresence>
           {phase === 'feedback' && selectedReaction === 'calm' ? (
@@ -252,7 +252,7 @@ export function ActThreeTimer({
 
         {/* Centro do anel: Odômetro ou Checkmark SVG */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
             {phase === 'feedback' ? (
               <motion.div
                 key="center-feedback"
@@ -331,8 +331,8 @@ export function ActThreeTimer({
       </div>
 
       {/* Controles / Reações / Novo ciclo */}
-      <div className="w-full">
-        <AnimatePresence mode="popLayout" initial={false}>
+      <div className="relative w-full">
+        <AnimatePresence mode="wait" initial={false}>
           {phase === 'ready' || phase === 'running' || phase === 'paused' ? (
             <motion.div
               key="timer-controls"

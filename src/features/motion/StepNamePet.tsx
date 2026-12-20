@@ -101,7 +101,7 @@ export function StepNamePet({
       className="flex flex-col items-center text-center"
     >
       {/* Palco central superior para o voo Hero do DogAvatar */}
-      <div className="relative mt-1 mb-4 flex h-[168px] w-[168px] items-center justify-center overflow-visible">
+      <div className="relative mt-1 mb-3 flex h-[152px] w-[152px] sm:h-[162px] sm:w-[162px] items-center justify-center overflow-visible">
         {/* Anel respirando suave atrás do pet ao pousar */}
         <motion.span
           aria-hidden="true"
@@ -143,7 +143,7 @@ export function StepNamePet({
           <DogAvatar
             variant={variant}
             mood={mood}
-            size={156}
+            size={142}
             layoutId={`pet-avatar-${variant}`}
             layoutTransition={SPRING_HERO}
             ariaLabel={`Cão selecionado: ${variant}`}
@@ -154,14 +154,14 @@ export function StepNamePet({
       {/* Título reativo com MaskedText */}
       <motion.div
         layout="position"
-        className="mb-4 flex min-h-[34px] w-full items-center justify-center"
+        className="mb-4 flex min-h-[38px] w-full items-center justify-center"
       >
         <AnimatePresence mode="wait" initial={false}>
           {hasFullGreeting ? (
             <MaskedText
               key="greeting-named"
               as="h1"
-              className="text-[23px] font-bold leading-tight tracking-tight text-text-main"
+              className="max-w-full break-words px-1 text-[23px] font-bold leading-tight tracking-tight text-text-main"
             >
               {`Adorei, ${cleanedName}!`}
             </MaskedText>
@@ -169,7 +169,7 @@ export function StepNamePet({
             <MaskedText
               key="greeting-ask"
               as="h1"
-              className="text-[23px] font-bold leading-tight tracking-tight text-text-main"
+              className="max-w-full break-words px-1 text-[23px] font-bold leading-tight tracking-tight text-text-main"
             >
               Qual é o nome dele?
             </MaskedText>
