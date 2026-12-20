@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --token-off-white: #f7f6f2;
+  --token-surface: #ffffff;
+  --token-surface-muted: #efece5;
+  --token-primary: #2d6a5b;
+  --token-primary-hover: #235549;
+  --token-primary-soft: #e7f1ee;
+  --token-accent: #1f4e5f;
+  --token-warning: #c9822b;
+  --token-warning-soft: #fcf2e3;
+  --token-danger: #c75b53;
+  --token-danger-soft: #fbeceb;
+  --token-text-main: #1e2926;
+  --token-text-muted: #5b6b66;
+  --token-border-subtle: #e5e1d8;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+@theme inline {
+  --color-off-white: var(--token-off-white);
+  --color-surface: var(--token-surface);
+  --color-surface-muted: var(--token-surface-muted);
+  --color-primary: var(--token-primary);
+  --color-primary-hover: var(--token-primary-hover);
+  --color-primary-soft: var(--token-primary-soft);
+  --color-accent: var(--token-accent);
+  --color-warning: var(--token-warning);
+  --color-warning-soft: var(--token-warning-soft);
+  --color-danger: var(--token-danger);
+  --color-danger-soft: var(--token-danger-soft);
+  --color-text-main: var(--token-text-main);
+  --color-text-muted: var(--token-text-muted);
+  --color-border-subtle: var(--token-border-subtle);
+  --font-sans: var(--font-sans);
+}
+
+html,
+body {
+  background-color: var(--token-surface-muted);
+  color: var(--token-text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
