@@ -51,7 +51,7 @@ export function StepMiniQuiz({
     }
     timerRef.current = window.setTimeout(() => {
       setQuestionIndex(1);
-    }, 320);
+    }, 460);
   }
 
   function handleSelectAloneTime(id: AloneTimeId) {
@@ -63,7 +63,7 @@ export function StepMiniQuiz({
     const finalPain = painChoice ?? 'alone';
     timerRef.current = window.setTimeout(() => {
       onComplete(finalPain, id);
-    }, 320);
+    }, 460);
   }
 
   const progressScale = questionIndex === 0 ? 0.5 : 1;
@@ -88,7 +88,7 @@ export function StepMiniQuiz({
             style={{ transformOrigin: 'left center' }}
             initial={{ scaleX: 0.2 }}
             animate={{ scaleX: progressScale }}
-            transition={SPRING_SNAPPY}
+            transition={SPRING_SMOOTH}
           />
         </div>
       </div>
@@ -122,8 +122,8 @@ export function StepMiniQuiz({
                     type="button"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ ...SPRING_SNAPPY, delay: index * 0.04 }}
-                    whileTap={{ scale: 0.97 }}
+                    transition={{ ...SPRING_SNAPPY, delay: index * 0.075 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => handleSelectPain(option.id)}
                     className={`relative flex min-h-[52px] w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl border px-4 py-3 text-left transition-colors ${
                       isSelected
@@ -187,8 +187,8 @@ export function StepMiniQuiz({
                     type="button"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ ...SPRING_SNAPPY, delay: index * 0.04 }}
-                    whileTap={{ scale: 0.97 }}
+                    transition={{ ...SPRING_SNAPPY, delay: index * 0.075 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => handleSelectAloneTime(option.id)}
                     className={`relative flex min-h-[52px] w-full cursor-pointer items-center justify-between overflow-hidden rounded-2xl border px-4 py-3 text-left transition-colors ${
                       isSelected

@@ -43,13 +43,13 @@ function getBodyMotion(mode: RunningDogMode) {
     case 'run':
       return {
         animate: {
-          y: [0, -5.5, 0],
+          y: [0, -4.8, 0],
           scaleY: [0.97, 1.035, 0.97],
           scaleX: [1.03, 0.975, 1.03],
           rotate: [-1.5, 1.8, -1.5],
         },
         transition: {
-          duration: 0.28,
+          duration: 0.38,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -64,7 +64,7 @@ function getBodyMotion(mode: RunningDogMode) {
         },
         transition: {
           type: 'spring' as const,
-          stiffness: 420,
+          stiffness: 260,
           damping: 22,
         },
       };
@@ -77,7 +77,7 @@ function getBodyMotion(mode: RunningDogMode) {
           rotate: [-7.5, -10, -7.5],
         },
         transition: {
-          duration: 0.32,
+          duration: 0.44,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -92,7 +92,7 @@ function getBodyMotion(mode: RunningDogMode) {
           rotate: 0,
         },
         transition: {
-          duration: 2.2,
+          duration: 3.0,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -110,7 +110,7 @@ function getLegPairMotion(mode: RunningDogMode, pair: 'a' | 'b') {
           rotate: [invert * 28, invert * -26, invert * 28],
         },
         transition: {
-          duration: 0.28,
+          duration: 0.38,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -122,7 +122,7 @@ function getLegPairMotion(mode: RunningDogMode, pair: 'a' | 'b') {
         },
         transition: {
           type: 'spring' as const,
-          stiffness: 380,
+          stiffness: 240,
           damping: 24,
         },
       };
@@ -132,7 +132,7 @@ function getLegPairMotion(mode: RunningDogMode, pair: 'a' | 'b') {
           rotate: [invert * 18 - 8, invert * -16 - 8, invert * 18 - 8],
         },
         transition: {
-          duration: 0.32,
+          duration: 0.44,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -144,7 +144,7 @@ function getLegPairMotion(mode: RunningDogMode, pair: 'a' | 'b') {
           rotate: 0,
         },
         transition: {
-          duration: 0.25,
+          duration: 0.32,
           ease: 'easeOut' as const,
         },
       };
@@ -159,8 +159,8 @@ function getEarMotion(mode: RunningDogMode) {
           rotate: [8, -18, 8],
         },
         transition: {
-          duration: 0.28,
-          delay: 0.06,
+          duration: 0.38,
+          delay: 0.08,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -172,7 +172,7 @@ function getEarMotion(mode: RunningDogMode) {
         },
         transition: {
           type: 'spring' as const,
-          stiffness: 360,
+          stiffness: 240,
           damping: 20,
         },
       };
@@ -182,8 +182,8 @@ function getEarMotion(mode: RunningDogMode) {
           rotate: [-20, -8, -20],
         },
         transition: {
-          duration: 0.32,
-          delay: 0.05,
+          duration: 0.44,
+          delay: 0.07,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -195,7 +195,7 @@ function getEarMotion(mode: RunningDogMode) {
           rotate: [0, -4, 0],
         },
         transition: {
-          duration: 2.2,
+          duration: 3.0,
           delay: 0.1,
           repeat: Infinity,
           ease: 'easeInOut' as const,
@@ -210,7 +210,7 @@ function getTailMotion(mode: RunningDogMode) {
       return {
         animate: { rotate: [-16, 22, -16] },
         transition: {
-          duration: 0.22,
+          duration: 0.34,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -219,7 +219,7 @@ function getTailMotion(mode: RunningDogMode) {
       return {
         animate: { rotate: [-10, 14, -10] },
         transition: {
-          duration: 0.18,
+          duration: 0.28,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -228,7 +228,7 @@ function getTailMotion(mode: RunningDogMode) {
       return {
         animate: { rotate: [-22, 24, -22] },
         transition: {
-          duration: 0.2,
+          duration: 0.32,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -238,7 +238,7 @@ function getTailMotion(mode: RunningDogMode) {
       return {
         animate: { rotate: [-8, 12, -8] },
         transition: {
-          duration: 1.3,
+          duration: 1.85,
           repeat: Infinity,
           ease: 'easeInOut' as const,
         },
@@ -275,7 +275,7 @@ export function RunningDogSvg({
       >
         <motion.g
           animate={{ scaleX: facing === 'left' ? -1 : 1 }}
-          transition={{ duration: 0.18, ease: 'easeInOut' }}
+          transition={{ duration: 0.32, ease: 'easeInOut' }}
           style={{ transformOrigin: '74px 62px' }}
         >
           {/* Trilha sutil de poeirinhas no chão atrás do cão */}
@@ -296,8 +296,8 @@ export function RunningDogSvg({
                     y: [0, -2.5, -4],
                   }}
                   transition={{
-                    duration: mode === 'pull' ? 0.56 : 0.48,
-                    delay: puff.delay,
+                    duration: mode === 'pull' ? 0.82 : 0.72,
+                    delay: puff.delay * 1.35,
                     repeat: Infinity,
                     ease: 'easeOut',
                   }}
@@ -323,8 +323,8 @@ export function RunningDogSvg({
             }
             transition={
               mode === 'run'
-                ? { duration: 0.28, repeat: Infinity, ease: 'easeInOut' }
-                : { duration: 0.22 }
+                ? { duration: 0.38, repeat: Infinity, ease: 'easeInOut' }
+                : { duration: 0.28 }
             }
             style={{ transformOrigin: '72px 88.5px' }}
           />

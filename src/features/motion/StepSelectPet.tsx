@@ -8,7 +8,6 @@ import {
   DOG_PROFILES,
   SPRING_HERO,
   SPRING_SMOOTH,
-  SPRING_SNAPPY,
   type DogVariant,
 } from './springs';
 
@@ -34,7 +33,7 @@ export function StepSelectPet({ onSelectVariant }: StepSelectPetProps) {
     setPendingId(variant);
     timerRef.current = window.setTimeout(() => {
       onSelectVariant(variant);
-    }, 125);
+    }, 240);
   }
 
   return (
@@ -93,10 +92,11 @@ export function StepSelectPet({ onSelectVariant }: StepSelectPetProps) {
               }
               transition={
                 isOtherDimmed
-                  ? { duration: 0.14, ease: 'easeOut' }
-                  : { ...SPRING_SNAPPY, delay: pendingId ? 0 : index * 0.045 }
+                  ? { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
+                  : { ...SPRING_SMOOTH, delay: pendingId ? 0 : index * 0.075 }
               }
-              whileTap={{ scale: 0.95 }}
+              whileHover={pendingId ? undefined : { y: -2 }}
+              whileTap={{ scale: 0.97 }}
               className={`group relative flex min-h-[144px] cursor-pointer flex-col items-center justify-between overflow-visible rounded-[22px] border px-3 pt-3.5 pb-3 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                 isPending
                   ? 'border-primary bg-primary-soft/80 shadow-sm'

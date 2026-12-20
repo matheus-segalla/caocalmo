@@ -7,10 +7,8 @@ import { DogAvatar } from './DogAvatar';
 import { MaskedText } from './MaskedText';
 import {
   QUICK_NAME_CHIPS,
-  SPRING_BOUNCY,
   SPRING_HERO,
   SPRING_SMOOTH,
-  SPRING_SNAPPY,
   type DogMood,
   type DogVariant,
 } from './springs';
@@ -42,7 +40,7 @@ export function StepNamePet({
   useEffect(() => {
     const settleId = window.setTimeout(() => {
       setMood((prev) => (prev === 'excited' ? 'idle' : prev));
-    }, 950);
+    }, 1200);
 
     return () => {
       window.clearTimeout(settleId);
@@ -115,7 +113,7 @@ export function StepNamePet({
           }}
           transition={{
             delay: 0.22,
-            duration: 3,
+            duration: 4.4,
             repeat: Infinity,
             ease: 'easeInOut',
           }}
@@ -133,12 +131,12 @@ export function StepNamePet({
           className="relative z-10 overflow-visible"
           initial={{ scaleX: 1, scaleY: 1 }}
           animate={{
-            scaleX: [1, 1.06, 0.98, 1],
-            scaleY: [1, 0.94, 1.02, 1],
+            scaleX: [1, 1.04, 0.99, 1],
+            scaleY: [1, 0.96, 1.01, 1],
           }}
           transition={{
-            delay: 0.24,
-            duration: 0.42,
+            delay: 0.26,
+            duration: 0.65,
             ease: 'easeOut',
           }}
         >
@@ -214,8 +212,8 @@ export function StepNamePet({
             <motion.button
               key={chip}
               type="button"
-              whileTap={{ scale: 0.94 }}
-              transition={SPRING_BOUNCY}
+              whileTap={{ scale: 0.97 }}
+              transition={SPRING_SMOOTH}
               onClick={() => handleSelectChip(chip)}
               className={`min-h-[36px] cursor-pointer rounded-full border px-3.5 py-1 text-[13px] font-semibold transition-colors ${
                 isSelected
@@ -240,8 +238,8 @@ export function StepNamePet({
         <motion.button
           type="submit"
           disabled={!canContinue}
-          whileTap={canContinue ? { scale: 0.96 } : undefined}
-          transition={SPRING_SNAPPY}
+          whileTap={canContinue ? { scale: 0.97 } : undefined}
+          transition={SPRING_SMOOTH}
           className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-[15px] font-semibold text-surface shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-45"
         >
           <span>Começar quiz</span>
@@ -250,8 +248,8 @@ export function StepNamePet({
 
         <motion.button
           type="button"
-          whileTap={{ scale: 0.96 }}
-          transition={SPRING_SNAPPY}
+          whileTap={{ scale: 0.97 }}
+          transition={SPRING_SMOOTH}
           onClick={onBack}
           className="mx-auto inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1 rounded-full px-3 py-1 text-[12px] font-semibold text-text-muted transition-colors hover:text-text-main"
         >

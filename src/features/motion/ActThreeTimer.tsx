@@ -211,7 +211,7 @@ export function ActThreeTimer({
               initial={{ scale: 0.92, opacity: 0.65 }}
               animate={{ scale: 1.18, opacity: 0 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.9, ease: 'easeOut' }}
+              transition={{ duration: 1.35, ease: 'easeOut' }}
             />
           ) : null}
         </AnimatePresence>
@@ -277,7 +277,7 @@ export function ActThreeTimer({
                       strokeLinejoin="round"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </svg>
                 ) : (
@@ -340,13 +340,13 @@ export function ActThreeTimer({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={SPRING_SNAPPY}
+              transition={SPRING_SMOOTH}
               className="flex flex-col gap-2.5"
             >
               <motion.button
                 type="button"
-                whileTap={{ scale: 0.96 }}
-                transition={SPRING_SNAPPY}
+                whileTap={{ scale: 0.975 }}
+                transition={SPRING_SMOOTH}
                 onClick={handleToggleRun}
                 className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-[15px] font-semibold text-surface shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
@@ -365,8 +365,8 @@ export function ActThreeTimer({
 
               <motion.button
                 type="button"
-                whileTap={{ scale: 0.96 }}
-                transition={SPRING_SNAPPY}
+                whileTap={{ scale: 0.975 }}
+                transition={SPRING_SMOOTH}
                 onClick={handleFinishEarly}
                 className="flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-border-subtle bg-off-white px-4 py-2.5 text-[14px] font-semibold text-text-main transition-colors hover:border-primary/35 hover:bg-primary-soft/45"
               >
@@ -381,7 +381,7 @@ export function ActThreeTimer({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              transition={SPRING_SNAPPY}
+              transition={SPRING_SMOOTH}
               className="flex flex-col gap-2"
             >
               <p className="mb-1 text-center text-[13px] font-semibold text-text-muted">
@@ -394,10 +394,10 @@ export function ActThreeTimer({
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    ...SPRING_SNAPPY,
-                    delay: index * 0.045,
+                    ...SPRING_SMOOTH,
+                    delay: index * 0.075,
                   }}
-                  whileTap={{ scale: 0.96 }}
+                  whileTap={{ scale: 0.975 }}
                   onClick={() => handleSelectReaction(option.id)}
                   className={`flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-2xl border px-4 py-2.5 text-[14px] font-semibold transition-colors ${option.toneClass}`}
                 >
@@ -412,7 +412,7 @@ export function ActThreeTimer({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={SPRING_SNAPPY}
+              transition={SPRING_SMOOTH}
               className="flex flex-col gap-3"
             >
               <div
@@ -426,8 +426,8 @@ export function ActThreeTimer({
 
               <motion.button
                 type="button"
-                whileTap={{ scale: 0.96 }}
-                transition={SPRING_SNAPPY}
+                whileTap={{ scale: 0.975 }}
+                transition={SPRING_SMOOTH}
                 onClick={handleNewCycle}
                 className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-[15px] font-semibold text-surface shadow-sm transition-colors hover:bg-primary-hover"
               >

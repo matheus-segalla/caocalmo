@@ -8,6 +8,7 @@ import {
   MotionConfig,
   motion,
   useMotionValue,
+  useSpring,
 } from 'framer-motion';
 import { RotateCcw, Zap } from 'lucide-react';
 import type { ExitReaction } from '@/lib/rules/exitTimer';
@@ -75,8 +76,8 @@ function PetCelebrationBurst({ burstKey }: { burstKey: number }) {
                   rotate: [0, index % 2 === 0 ? 45 : -45],
                 }}
                 transition={{
-                  duration: 0.82,
-                  delay: index * 0.03,
+                  duration: 1.15,
+                  delay: index * 0.045,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
@@ -173,6 +174,8 @@ function DeviceFrame({
 function TouchCursorOverlay() {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
+  const smoothX = useSpring(cursorX, { stiffness: 220, damping: 28, mass: 0.8 });
+  const smoothY = useSpring(cursorY, { stiffness: 220, damping: 28, mass: 0.8 });
   const [visible, setVisible] = useState(false);
   const [pressed, setPressed] = useState(false);
 
@@ -218,14 +221,14 @@ function TouchCursorOverlay() {
     <motion.div
       aria-hidden="true"
       style={{
-        x: cursorX,
-        y: cursorY,
+        x: smoothX,
+        y: smoothY,
       }}
       animate={{
-        scale: pressed ? 0.78 : 1,
-        opacity: pressed ? 0.95 : 0.7,
+        scale: pressed ? 0.82 : 1,
+        opacity: pressed ? 0.92 : 0.72,
       }}
-      transition={SPRING_SNAPPY}
+      transition={SPRING_SMOOTH}
       className="pointer-events-none fixed left-0 top-0 z-50 -ml-5 -mt-5 h-10 w-10 rounded-full border-2 border-primary bg-primary/20 shadow-sm backdrop-blur-[1px]"
     />
   );
@@ -547,8 +550,8 @@ export function LivingCardShowcase() {
           >
             <motion.button
               type="button"
-              whileTap={{ scale: 0.96 }}
-              transition={SPRING_SNAPPY}
+              whileTap={{ scale: 0.97 }}
+              transition={SPRING_SMOOTH}
               onClick={handleResetShowcase}
               className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-surface/85 px-3.5 py-1.5 text-[12px] font-semibold text-text-muted shadow-xs transition-colors hover:border-primary/35 hover:text-text-main"
             >
@@ -560,8 +563,8 @@ export function LivingCardShowcase() {
               type="button"
               role="switch"
               aria-checked={fastMode}
-              whileTap={{ scale: 0.96 }}
-              transition={SPRING_SNAPPY}
+              whileTap={{ scale: 0.97 }}
+              transition={SPRING_SMOOTH}
               onClick={() => setFastMode((prev) => !prev)}
               className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold shadow-xs transition-colors ${
                 fastMode

@@ -1,29 +1,29 @@
 export const SPRING_SNAPPY = {
   type: 'spring',
-  stiffness: 320,
-  damping: 28,
-  mass: 0.9,
+  stiffness: 190,
+  damping: 26,
+  mass: 1.05,
 } as const;
 
 export const SPRING_SMOOTH = {
   type: 'spring',
-  stiffness: 220,
-  damping: 26,
-  mass: 1,
+  stiffness: 135,
+  damping: 24,
+  mass: 1.15,
 } as const;
 
 export const SPRING_HERO = {
   type: 'spring',
-  stiffness: 260,
+  stiffness: 150,
   damping: 24,
-  mass: 0.95,
+  mass: 1.15,
 } as const;
 
 export const SPRING_BOUNCY = {
   type: 'spring',
-  stiffness: 380,
-  damping: 18,
-  mass: 0.8,
+  stiffness: 210,
+  damping: 22,
+  mass: 1.0,
 } as const;
 
 export type MotionAct = 1 | 2 | 3;

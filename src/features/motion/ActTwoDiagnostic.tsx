@@ -23,9 +23,9 @@ const CURVE_PATH =
 const AREA_PATH = `${CURVE_PATH} L 256 122 L 24 122 Z`;
 
 const MILESTONES = [
-  { id: 'd1', label: 'Dia 1', x: 24, y: 102, delay: 0.14 },
-  { id: 'd3', label: 'Dia 3', x: 136, y: 70, delay: 0.64 },
-  { id: 'd7', label: 'Dia 7', x: 256, y: 26, delay: 1.18 },
+  { id: 'd1', label: 'Dia 1', x: 24, y: 102, delay: 0.22 },
+  { id: 'd3', label: 'Dia 3', x: 136, y: 70, delay: 0.92 },
+  { id: 'd7', label: 'Dia 7', x: 256, y: 26, delay: 1.65 },
 ] as const;
 
 export function ActTwoDiagnostic({
@@ -39,7 +39,7 @@ export function ActTwoDiagnostic({
   useEffect(() => {
     const id = window.setTimeout(() => {
       setDisplaySeconds(initialTargetSeconds);
-    }, 220);
+    }, 320);
     return () => window.clearTimeout(id);
   }, [initialTargetSeconds]);
 
@@ -118,7 +118,7 @@ export function ActTwoDiagnostic({
             fill="url(#caocalmo-evolution-fill)"
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.18 }}
-            transition={{ duration: 0.9, delay: 0.35, ease: 'easeOut' }}
+            transition={{ duration: 1.25, delay: 0.35, ease: 'easeOut' }}
           />
 
           {/* Linha principal desenhada ao vivo via pathLength */}
@@ -131,8 +131,8 @@ export function ActTwoDiagnostic({
             initial={{ pathLength: 0, opacity: 0.4 }}
             animate={{ pathLength: 1, opacity: 1 }}
             transition={{
-              pathLength: { duration: 1.2, ease: [0.22, 1, 0.36, 1] },
-              opacity: { duration: 0.25 },
+              pathLength: { duration: 1.75, ease: [0.22, 1, 0.36, 1] },
+              opacity: { duration: 0.35 },
             }}
           />
 
@@ -218,8 +218,8 @@ export function ActTwoDiagnostic({
       {/* CTA para o Timer */}
       <motion.button
         type="button"
-        whileTap={{ scale: 0.96 }}
-        transition={SPRING_SNAPPY}
+        whileTap={{ scale: 0.975 }}
+        transition={SPRING_SMOOTH}
         onClick={onStartTraining}
         className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-[15px] font-semibold text-surface shadow-sm transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >

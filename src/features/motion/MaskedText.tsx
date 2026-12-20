@@ -27,9 +27,9 @@ export function MaskedText({
     <Component className={`overflow-hidden ${wrapperClassName}`}>
       <motion.span
         className={`block will-change-transform ${className}`}
-        initial={{ y: '100%', opacity: 0 }}
+        initial={{ y: '85%', opacity: 0 }}
         animate={{ y: '0%', opacity: 1 }}
-        exit={{ y: '-100%', opacity: 0 }}
+        exit={{ y: '-85%', opacity: 0 }}
         transition={{
           ...SPRING_SMOOTH,
           delay,
