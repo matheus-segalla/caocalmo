@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
   AnimatePresence,
@@ -9,97 +9,252 @@ import {
   motion,
 } from 'framer-motion';
 import { RotateCcw, Zap } from 'lucide-react';
-import { ActOneAttention } from './ActOneAttention';
+import type { ExitReaction } from '@/lib/rules/exitTimer';
 import { ActThreeTimer } from './ActThreeTimer';
 import { ActTwoDiagnostic } from './ActTwoDiagnostic';
+import { DogAvatar } from './DogAvatar';
+import { OdometerNumber } from './OdometerNumber';
+import { StepMiniQuiz } from './StepMiniQuiz';
+import { StepNamePet } from './StepNamePet';
+import { StepSelectPet } from './StepSelectPet';
 import {
   INITIAL_TARGET_SECONDS,
+  MOTION_STEPS,
   PAIN_OPTIONS,
+  SPRING_HERO,
   SPRING_SMOOTH,
   SPRING_SNAPPY,
-  type MotionAct,
+  type AloneTimeId,
+  type DogMood,
+  type DogVariant,
+  type MotionStep,
   type PainId,
 } from './springs';
 
-const ACTS: readonly MotionAct[] = [1, 2, 3];
+const BURST_PARTICLES = [
+  { id: 'p1', angle: -135, dist: 38, size: 9, kind: 'star' as const },
+  { id: 'p2', angle: -75, dist: 42, size: 7, kind: 'dot' as const },
+  { id: 'p3', angle: -25, dist: 40, size: 9, kind: 'star' as const },
+  { id: 'p4', angle: 30, dist: 38, size: 6.5, kind: 'dot' as const },
+  { id: 'p5', angle: 140, dist: 37, size: 8, kind: 'star' as const },
+  { id: 'p6', angle: -165, dist: 35, size: 6, kind: 'dot' as const },
+] as const;
+
+function PetCelebrationBurst({ burstKey }: { burstKey: number }) {
+  return (
+    <AnimatePresence>
+      {burstKey > 0 ? (
+        <motion.svg
+          key={`burst-${burstKey}`}
+          viewBox="-52 -52 104 104"
+          className="pointer-events-none absolute -inset-3 h-[calc(100%+24px)] w-[calc(100%+24px)] overflow-visible"
+          aria-hidden="true"
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          {BURST_PARTICLES.map((p, index) => {
+            const rad = (p.angle * Math.PI) / 180;
+            const tx = Math.cos(rad) * p.dist;
+            const ty = Math.sin(rad) * p.dist;
+            const color =
+              index % 2 === 0 ? 'var(--token-primary)' : 'var(--token-warning)';
+
+            return (
+              <motion.g
+                key={p.id}
+                initial={{ x: 0, y: 0, scale: 0.2, opacity: 0 }}
+                animate={{
+                  x: [0, tx * 0.85, tx],
+                  y: [0, ty * 0.85, ty],
+                  scale: [0.2, 1.15, 0],
+                  opacity: [0, 1, 0],
+                  rotate: [0, index % 2 === 0 ? 45 : -45],
+                }}
+                transition={{
+                  duration: 0.82,
+                  delay: index * 0.03,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                {p.kind === 'star' ? (
+                  <path
+                    d={`M 0 ${-p.size * 0.65} L ${p.size * 0.18} ${-p.size * 0.18} L ${p.size * 0.65} 0 L ${p.size * 0.18} ${p.size * 0.18} L 0 ${p.size * 0.65} L ${-p.size * 0.18} ${p.size * 0.18} L ${-p.size * 0.65} 0 L ${-p.size * 0.18} ${-p.size * 0.18} Z`}
+                    fill={color}
+                  />
+                ) : (
+                  <circle cx="0" cy="0" r={p.size * 0.38} fill={color} />
+                )}
+              </motion.g>
+            );
+          })}
+        </motion.svg>
+      ) : null}
+    </AnimatePresence>
+  );
+}
 
 export function LivingCardShowcase() {
   const searchParams = useSearchParams();
   const isRecordMode = searchParams.get('record') === '1';
   const fastQueryParam = searchParams.get('fast') === '1';
 
-  const [act, setAct] = useState<MotionAct>(1);
+  const [step, setStep] = useState<MotionStep>('select');
   const [cycleKey, setCycleKey] = useState(0);
-  const [dogName, setDogName] = useState('Thor');
+  const [selectedVariant, setSelectedVariant] =
+    useState<DogVariant>('caramelo');
+  const [dogName, setDogName] = useState('');
   const [selectedPainId, setSelectedPainId] = useState<PainId | null>(null);
+  const [selectedAloneTime, setSelectedAloneTime] =
+    useState<AloneTimeId | null>(null);
   const [targetSeconds, setTargetSeconds] = useState(INITIAL_TARGET_SECONDS);
   const [fastMode, setFastMode] = useState(fastQueryParam);
+
+  // Mood e micro-celebrações do DogAvatar no cabeçalho das etapas quiz / chart / timer
+  const [headerMood, setHeaderMood] = useState<DogMood>('idle');
+  const [burstKey, setBurstKey] = useState(0);
+  const reactTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     setFastMode(fastQueryParam);
   }, [fastQueryParam]);
 
+  useEffect(() => {
+    return () => {
+      if (reactTimerRef.current !== null) {
+        window.clearTimeout(reactTimerRef.current);
+      }
+    };
+  }, []);
+
+  const displayName = dogName.trim().length > 0 ? dogName.trim() : 'Thor';
   const activePain =
     PAIN_OPTIONS.find((item) => item.id === selectedPainId) ?? PAIN_OPTIONS[2];
 
-  function handleSelectPain(painId: PainId) {
-    setSelectedPainId(painId);
-    setAct(2);
+  const currentStepIndex = MOTION_STEPS.indexOf(step);
+  const showPetHeader = step === 'quiz' || step === 'chart' || step === 'timer';
+
+  function triggerQuickPetReaction(withBurst = false) {
+    if (reactTimerRef.current !== null) {
+      window.clearTimeout(reactTimerRef.current);
+    }
+    setHeaderMood('excited');
+    if (withBurst) {
+      setBurstKey((prev) => prev + 1);
+    }
+    reactTimerRef.current = window.setTimeout(() => {
+      setHeaderMood('idle');
+    }, 900);
+  }
+
+  function handleSelectVariant(variant: DogVariant) {
+    setSelectedVariant(variant);
+    setStep('name');
+  }
+
+  function handleBackToSelect() {
+    setStep('select');
+  }
+
+  function handleContinueToQuiz() {
+    setHeaderMood('idle');
+    setStep('quiz');
+  }
+
+  function handleCompleteQuiz(pain: PainId, aloneTime: AloneTimeId) {
+    setSelectedPainId(pain);
+    setSelectedAloneTime(aloneTime);
+    setStep('chart');
   }
 
   function handleStartTraining() {
-    setAct(3);
+    setHeaderMood('idle');
+    setStep('timer');
+  }
+
+  function handleTimerReaction(reaction: ExitReaction | null) {
+    if (reactTimerRef.current !== null) {
+      window.clearTimeout(reactTimerRef.current);
+      reactTimerRef.current = null;
+    }
+
+    if (reaction === 'calm') {
+      setHeaderMood('excited');
+      setBurstKey((prev) => prev + 1);
+    } else if (reaction === 'restless') {
+      setHeaderMood('calm');
+    } else if (reaction === 'barked') {
+      setHeaderMood('encourage');
+    } else {
+      setHeaderMood('idle');
+    }
   }
 
   function handleResetShowcase() {
-    setAct(1);
+    if (reactTimerRef.current !== null) {
+      window.clearTimeout(reactTimerRef.current);
+      reactTimerRef.current = null;
+    }
+    setStep('select');
+    setDogName('');
     setSelectedPainId(null);
+    setSelectedAloneTime(null);
     setTargetSeconds(INITIAL_TARGET_SECONDS);
+    setHeaderMood('idle');
+    setBurstKey(0);
     setCycleKey((prev) => prev + 1);
   }
+
+  const headerSubtitle =
+    step === 'quiz'
+      ? 'Personalizando o plano'
+      : step === 'chart'
+        ? 'Diagnóstico de 7 dias'
+        : 'Timer de saída gradual';
 
   return (
     <MotionConfig reducedMotion="user">
       <main
-        className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-off-white px-4 py-8"
+        className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-hidden bg-off-white px-4 py-8"
         style={{
           backgroundImage:
             'radial-gradient(circle at 50% 22%, var(--token-primary-soft) 0%, var(--token-off-white) 52%, var(--token-surface-muted) 100%)',
         }}
       >
-        {/* Moldura mobile suave de estúdio */}
-        <LayoutGroup id="caocalmo-living-card">
+        {/* Moldura mobile suave de estúdio em um único LayoutGroup contínuo */}
+        <LayoutGroup id="motion-pet-flow">
           <motion.section
             layout
             transition={SPRING_SMOOTH}
             aria-label="Showcase Card Vivo CãoCalmo"
-            className="relative w-full max-w-[390px] overflow-hidden rounded-[32px] border border-border-subtle/90 bg-surface p-6"
+            className="relative w-full max-w-[390px] overflow-x-hidden rounded-[32px] border border-border-subtle/90 bg-surface p-6"
             style={{
               boxShadow:
                 '0 1px 2px color-mix(in srgb, var(--token-text-main) 4%, transparent), 0 12px 28px -8px color-mix(in srgb, var(--token-text-main) 9%, transparent), 0 32px 64px -20px color-mix(in srgb, var(--token-accent) 12%, transparent)',
             }}
           >
-            {/* Indicador discreto dos 3 atos no topo do card */}
-            <div
-              className="mb-6 flex items-center justify-between"
+            {/* Indicador discreto das 5 etapas no topo do card */}
+            <motion.div
+              layout="position"
+              className="mb-5 flex items-center justify-between"
               aria-hidden="true"
             >
-              <span className="text-[11px] font-semibold tracking-[0.14em] uppercase text-text-muted/75">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted/75">
                 CãoCalmo
               </span>
 
               <div className="flex items-center gap-1.5">
-                {ACTS.map((step) => {
-                  const isCurrent = step === act;
-                  const isPassed = step < act;
+                {MOTION_STEPS.map((stepKey, idx) => {
+                  const isCurrent = idx === currentStepIndex;
+                  const isPassed = idx < currentStepIndex;
                   return (
                     <span
-                      key={step}
-                      className="relative h-1.5 w-6 overflow-hidden rounded-full bg-surface-muted"
+                      key={stepKey}
+                      className="relative h-1.5 w-4 overflow-hidden rounded-full bg-surface-muted"
                     >
                       {isCurrent ? (
                         <motion.span
-                          layoutId="living-card-act-pill"
+                          layoutId="living-card-step-pill"
                           className="absolute inset-0 rounded-full bg-primary"
                           transition={SPRING_SNAPPY}
                         />
@@ -110,36 +265,110 @@ export function LivingCardShowcase() {
                   );
                 })}
               </div>
-            </div>
+            </motion.div>
 
-            {/* Transição contínua dos 3 atos dentro do mesmo card */}
-            <AnimatePresence mode="wait" initial={false}>
-              {act === 1 ? (
-                <ActOneAttention
-                  key={`act-1-${cycleKey}`}
-                  dogName={dogName}
-                  onDogNameChange={setDogName}
-                  selectedPain={selectedPainId}
-                  onSelectPain={handleSelectPain}
-                />
-              ) : act === 2 ? (
-                <ActTwoDiagnostic
-                  key={`act-2-${cycleKey}`}
-                  dogName={dogName}
-                  pain={activePain}
-                  initialTargetSeconds={targetSeconds}
-                  onStartTraining={handleStartTraining}
-                />
-              ) : (
-                <ActThreeTimer
-                  key={`act-3-${cycleKey}`}
-                  dogName={dogName}
-                  targetSeconds={targetSeconds}
-                  fastMode={fastMode}
-                  onTargetSecondsChange={setTargetSeconds}
-                />
-              )}
-            </AnimatePresence>
+            {/* Cabeçalho persistente do pet para quiz -> chart -> timer (recebe o voo Hero de name -> quiz) */}
+            {showPetHeader ? (
+              <motion.div
+                layout="position"
+                className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-border-subtle/80 bg-off-white/75 px-3 py-2"
+              >
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="relative flex h-[68px] w-[68px] shrink-0 items-center justify-center overflow-visible">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-1.5 rounded-full bg-primary-soft/80"
+                    />
+                    <PetCelebrationBurst burstKey={burstKey} />
+                    <DogAvatar
+                      variant={selectedVariant}
+                      mood={headerMood}
+                      size={68}
+                      layoutId={`pet-avatar-${selectedVariant}`}
+                      layoutTransition={SPRING_HERO}
+                      ariaLabel={`Avatar de ${displayName}`}
+                    />
+                  </div>
+
+                  <motion.div layout="position" className="min-w-0">
+                    <p className="truncate text-[16px] font-bold leading-tight text-text-main">
+                      {displayName}
+                    </p>
+                    <p className="mt-0.5 truncate text-[12px] font-medium text-text-muted">
+                      {headerSubtitle}
+                    </p>
+                  </motion.div>
+                </div>
+
+                {step === 'timer' ? (
+                  <motion.div
+                    layout="position"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={SPRING_SNAPPY}
+                    className="flex shrink-0 items-center gap-1 rounded-full border border-border-subtle bg-surface px-2.5 py-1 text-[12px] font-semibold text-text-muted"
+                  >
+                    <span>Meta:</span>
+                    <OdometerNumber
+                      value={targetSeconds}
+                      suffix="s"
+                      className="text-[13px] font-bold text-text-main"
+                    />
+                  </motion.div>
+                ) : null}
+              </motion.div>
+            ) : null}
+
+            {/* Fluxo contínuo das 5 etapas sem AnimatePresence mode="wait" bloqueando layoutId */}
+            {step === 'select' ? (
+              <StepSelectPet
+                key={`select-${cycleKey}`}
+                onSelectVariant={handleSelectVariant}
+              />
+            ) : null}
+
+            {step === 'name' ? (
+              <StepNamePet
+                key={`name-${cycleKey}`}
+                variant={selectedVariant}
+                dogName={dogName}
+                onDogNameChange={setDogName}
+                onContinue={handleContinueToQuiz}
+                onBack={handleBackToSelect}
+              />
+            ) : null}
+
+            {step === 'quiz' ? (
+              <StepMiniQuiz
+                key={`quiz-${cycleKey}`}
+                dogName={displayName}
+                selectedPain={selectedPainId}
+                selectedAloneTime={selectedAloneTime}
+                onPetReact={() => triggerQuickPetReaction(true)}
+                onComplete={handleCompleteQuiz}
+              />
+            ) : null}
+
+            {step === 'chart' ? (
+              <ActTwoDiagnostic
+                key={`chart-${cycleKey}`}
+                dogName={displayName}
+                pain={activePain}
+                initialTargetSeconds={targetSeconds}
+                onStartTraining={handleStartTraining}
+              />
+            ) : null}
+
+            {step === 'timer' ? (
+              <ActThreeTimer
+                key={`timer-${cycleKey}`}
+                dogName={displayName}
+                targetSeconds={targetSeconds}
+                fastMode={fastMode}
+                onTargetSecondsChange={setTargetSeconds}
+                onReactionChange={handleTimerReaction}
+              />
+            ) : null}
           </motion.section>
         </LayoutGroup>
 

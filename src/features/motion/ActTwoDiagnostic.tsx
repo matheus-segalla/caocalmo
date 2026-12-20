@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, PawPrint } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { MaskedText } from './MaskedText';
 import { OdometerNumber } from './OdometerNumber';
 import {
@@ -45,40 +45,29 @@ export function ActTwoDiagnostic({
 
   return (
     <motion.div
-      layout
-      initial={{ opacity: 0, y: 14 }}
+      layout="position"
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -14 }}
       transition={SPRING_SMOOTH}
       className="flex flex-col"
     >
-      {/* Cabeçalho com continuidade do avatar */}
-      <div className="mb-4 flex items-center gap-3">
-        <motion.div
-          layoutId="living-card-avatar"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary-soft text-primary"
-          transition={SPRING_SMOOTH}
+      {/* Título do diagnóstico */}
+      <motion.div layout="position" className="mb-3.5">
+        <MaskedText
+          as="span"
+          delay={0.02}
+          className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary"
         >
-          <PawPrint className="h-4 w-4" strokeWidth={2.2} />
-        </motion.div>
-
-        <div className="min-w-0 flex-1">
-          <MaskedText
-            as="span"
-            delay={0.03}
-            className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary"
-          >
-            {pain.shortTag}
-          </MaskedText>
-          <MaskedText
-            as="h2"
-            delay={0.08}
-            className="truncate text-[17px] font-bold leading-snug tracking-tight text-text-main"
-          >
-            {`Curva de evolução · 7 dias de ${dogName}`}
-          </MaskedText>
-        </div>
-      </div>
+          {pain.shortTag}
+        </MaskedText>
+        <MaskedText
+          as="h2"
+          delay={0.07}
+          className="truncate text-[17px] font-bold leading-snug tracking-tight text-text-main"
+        >
+          {`Curva de evolução · 7 dias de ${dogName}`}
+        </MaskedText>
+      </motion.div>
 
       {/* Gráfico SVG customizado com curva Bézier animada via pathLength */}
       <div className="mb-4 rounded-2xl border border-border-subtle bg-off-white/75 px-3 pt-4 pb-2.5">
@@ -204,7 +193,10 @@ export function ActTwoDiagnostic({
       </div>
 
       {/* Bloco da meta inicial com OdometerNumber */}
-      <div className="mb-5 flex items-center justify-between rounded-2xl border border-primary/15 bg-primary-soft/65 px-4 py-3">
+      <motion.div
+        layout="position"
+        className="mb-5 flex items-center justify-between rounded-2xl border border-primary/15 bg-primary-soft/65 px-4 py-3"
+      >
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">
             Meta inicial de treino
@@ -221,9 +213,9 @@ export function ActTwoDiagnostic({
             suffixClassName="text-[16px] font-semibold text-primary/80"
           />
         </div>
-      </div>
+      </motion.div>
 
-      {/* CTA para o Ato 3 */}
+      {/* CTA para o Timer */}
       <motion.button
         type="button"
         whileTap={{ scale: 0.96 }}

@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Pause, PawPrint, Play, RotateCcw, Square } from 'lucide-react';
+import { Pause, Play, RotateCcw, Square } from 'lucide-react';
 import {
   calculateNextExitTarget,
   type ExitReaction,
 } from '@/lib/rules/exitTimer';
-import { MaskedText } from './MaskedText';
 import { OdometerNumber } from './OdometerNumber';
 import { SPRING_SMOOTH, SPRING_SNAPPY } from './springs';
 
@@ -16,12 +15,18 @@ interface ActThreeTimerProps {
   targetSeconds: number;
   fastMode: boolean;
   onTargetSecondsChange: (nextTarget: number) => void;
+  onReactionChange?: (reaction: ExitReaction | null) => void;
 }
 
-type TimerPhase = 'ready' | 'running' | 'paused' | 'awaiting-reaction' | 'feedback';
+type TimerPhase =
+  | 'ready'
+  | 'running'
+  | 'paused'
+  | 'awaiting-reaction'
+  | 'feedback';
 
-const RING_RADIUS = 78;
-const RING_VIEWBOX = 192;
+const RING_RADIUS = 76;
+const RING_VIEWBOX = 188;
 const RING_CENTER = RING_VIEWBOX / 2;
 
 const REACTION_OPTIONS: ReadonlyArray<{
@@ -54,6 +59,7 @@ export function ActThreeTimer({
   targetSeconds,
   fastMode,
   onTargetSecondsChange,
+  onReactionChange,
 }: ActThreeTimerProps) {
   const [phase, setPhase] = useState<TimerPhase>('ready');
   const [elapsedMs, setElapsedMs] = useState(0);
@@ -149,12 +155,14 @@ export function ActThreeTimer({
     setPhase('feedback');
     setDisplayedTarget(nextTarget);
     onTargetSecondsChange(nextTarget);
+    onReactionChange?.(reaction);
   }
 
   function handleNewCycle() {
     setElapsedMs(0);
     setSelectedReaction(null);
     setPhase('ready');
+    onReactionChange?.(null);
   }
 
   const ringStrokeColor =
@@ -168,70 +176,31 @@ export function ActThreeTimer({
     selectedReaction === 'calm'
       ? {
           title: 'Próximo treino ajustado',
-          subtitle: 'Progresso calmo confirmado',
+          subtitle: `${dogName} mandou muito bem — progresso confirmado`,
           classes: 'border-primary/20 bg-primary-soft/75 text-primary',
         }
       : selectedReaction === 'restless'
         ? {
             title: 'Meta mantida com calma',
-            subtitle: 'Vamos consolidar esse tempo',
+            subtitle: 'Vamos consolidar esse tempo com tranquilidade',
             classes: 'border-warning/25 bg-warning-soft/85 text-warning',
           }
         : {
             title: 'Ritmo ajustado sem pressa',
-            subtitle: 'Passo menor para dar segurança',
+            subtitle: 'Passo menor para dar segurança no próximo ciclo',
             classes: 'border-danger/25 bg-danger-soft/85 text-danger',
           };
 
   return (
     <motion.div
-      layout
-      initial={{ opacity: 0, y: 14 }}
+      layout="position"
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -14 }}
       transition={SPRING_SMOOTH}
       className="flex flex-col items-center"
     >
-      {/* Cabeçalho compacto com continuidade do avatar */}
-      <div className="mb-4 flex w-full items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <motion.div
-            layoutId="living-card-avatar"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary-soft text-primary"
-            transition={SPRING_SMOOTH}
-          >
-            <PawPrint className="h-4 w-4" strokeWidth={2.2} />
-          </motion.div>
-          <div>
-            <MaskedText
-              as="span"
-              className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary"
-            >
-              Timer de saída
-            </MaskedText>
-            <MaskedText
-              as="h2"
-              delay={0.05}
-              className="text-[16px] font-bold leading-tight text-text-main"
-            >
-              {`Treino de ${dogName}`}
-            </MaskedText>
-          </div>
-        </div>
-
-        {/* Badge da meta atual (rola ao vivo com OdometerNumber) */}
-        <div className="flex items-center gap-1 rounded-full border border-border-subtle bg-off-white px-3 py-1.5 text-[12px] font-semibold text-text-muted">
-          <span>Meta:</span>
-          <OdometerNumber
-            value={displayedTarget}
-            suffix="s"
-            className="text-[13px] font-bold text-text-main"
-          />
-        </div>
-      </div>
-
       {/* Timer circular em SVG */}
-      <div className="relative mb-5 flex h-[192px] w-[192px] items-center justify-center">
+      <div className="relative mb-5 flex h-[188px] w-[188px] items-center justify-center">
         {/* Pulso suave na cor primária quando Ficou calmo */}
         <AnimatePresence>
           {phase === 'feedback' && selectedReaction === 'calm' ? (
@@ -296,7 +265,7 @@ export function ActThreeTimer({
                 {selectedReaction === 'calm' ? (
                   <svg
                     viewBox="0 0 44 44"
-                    className="mb-1.5 h-10 w-10 text-primary"
+                    className="mb-1 h-10 w-10 text-primary"
                     aria-hidden="true"
                   >
                     <motion.path
@@ -367,7 +336,7 @@ export function ActThreeTimer({
           {phase === 'ready' || phase === 'running' || phase === 'paused' ? (
             <motion.div
               key="timer-controls"
-              layout
+              layout="position"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -408,7 +377,7 @@ export function ActThreeTimer({
           ) : phase === 'awaiting-reaction' ? (
             <motion.div
               key="reaction-buttons"
-              layout
+              layout="position"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -416,7 +385,7 @@ export function ActThreeTimer({
               className="flex flex-col gap-2"
             >
               <p className="mb-1 text-center text-[13px] font-semibold text-text-muted">
-                Como {dogName} reagiu?
+                {`Como ${dogName} reagiu?`}
               </p>
               {REACTION_OPTIONS.map((option, index) => (
                 <motion.button
@@ -439,7 +408,7 @@ export function ActThreeTimer({
           ) : (
             <motion.div
               key="feedback-actions"
-              layout
+              layout="position"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}

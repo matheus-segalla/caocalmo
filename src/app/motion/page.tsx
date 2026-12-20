@@ -5,7 +5,7 @@ import { LivingCardShowcase } from '@/features/motion/LivingCardShowcase';
 export const metadata: Metadata = {
   title: 'CãoCalmo · Card Vivo',
   description:
-    'Demonstração interativa em 3 atos do fluxo de treino calmo do CãoCalmo.',
+    'Demonstração interativa em 5 etapas do fluxo de treino calmo do CãoCalmo com pet animado.',
 };
 
 function ShowcaseFallback() {
